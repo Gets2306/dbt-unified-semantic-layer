@@ -1,0 +1,43 @@
+semantic_models:
+  - name: fact_sales
+    model: ref('fact_sales')
+
+    entities:
+      - name: order_id
+        type: primary
+
+      - name: customer_id
+        type: foreign
+        expr: customer_id
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+
+      - name: customer_segment
+        type: categorical
+
+    measures:
+      - name: total_revenue
+        agg: sum
+        expr: total_amount
+
+      - name: total_quantity
+        agg: sum
+        expr: quantity
+
+
+metrics:
+  - name: revenue
+    label: Total Revenue
+    type: simple
+    type_params:
+      measure: total_revenue
+
+  - name: quantity_sold
+    label: Quantity Sold
+    type: simple
+    type_params:
+      measure: total_quantity

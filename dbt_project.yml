@@ -1,0 +1,16 @@
+name: 'unified_semantic_layer'
+version: '1.0'
+config-version: 2
+
+profile: 'unified_semantic_layer'
+
+model-paths: ["core_models"]
+analysis-paths: ["semantic_layer"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  unified_semantic_layer:
+    +materialized: view
